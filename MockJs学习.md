@@ -20,4 +20,73 @@ http://www.liaoxuefeng.com/wiki/001434446689867b27157e896e74d51a89c25cc8b43bdb30
 
 `npm install webpack-dev-server --save-dev`   
 **配置：**   
-1. 目录下创建web文件夹，文件夹下创建
+1-目录下创建web文件夹，web文件夹下创建index.html；   
+2-目录下创建src文件夹，src文件夹下创建index.js；   
+3-目录下创建webpack文件夹，webpack文件夹创建webpack.dev.config.js和webpack.build.config.js；
+4-webpack.dev.config.js写入webpack server的配置内容，设置webpack的js入口（index.js），打包出来的文件名（bundle.js）,开发服务器的端口号(默认为8080)。
+<pre>
+<code>
+* * var webpack = require('webpack')
+
+* * module.exports = {
+* *   entry: './src/index.js',
+* *   output: {
+* *     path: __dirname + '/web/build',
+* *     filename: 'bundle.js'
+* *   },
+* *   module: {
+* *     loaders: [
+* *       
+* *     ]
+* *   },
+* *   devServer: {
+* *     contentBase: 'web',
+* *     port: 18000,
+* *     hot: true,
+* *     inline: true
+* *   }
+* * }
+</code>
+</pre>
+5-webpack.build.config.js与webpack.dev.config.js结构相似，但是没有devServer这一块。   
+<pre>
+<code>
+* * var webpack = require('webpack')
+
+* * module.exports = {
+* *   entry: './src/index.js',
+* *   output: {
+* *     path: __dirname + '/web/build',
+* *     filename: 'bundle.js'
+* *   },
+* *   module: {
+* *     loaders: [
+* *       
+* *     ]
+* *   }
+* * }
+</code>
+</pre>
+6-package.json设置运行webpack server的script
+<pre><code>
+{
+  "name": "mockjs_demo",
+  "version": "1.0.0",
+  "description": "用于学习mockjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "./node_modules/.bin/webpack-dev-server --config webpack/webpack.dev.config.js --progress --colors --inline --hot"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "mockjs": "^1.0.1-beta3"
+  },
+  "devDependencies": {
+    "webpack": "^2.2.1",
+    "webpack-dev-server": "^2.3.0"
+  }
+}
+</code></pre>
+7-终端上运行npm start即可运行开发服务器，浏览器输入127.0.0.1:18000即可看到运行结果
