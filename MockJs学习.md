@@ -90,3 +90,22 @@ http://www.liaoxuefeng.com/wiki/001434446689867b27157e896e74d51a89c25cc8b43bdb30
 }
 </code></pre>
 7-终端上运行npm start即可运行开发服务器，浏览器输入127.0.0.1:18000即可看到运行结果
+###MockJs###
+**步骤：**
+1.终端执行`npm install mockJs -save`
+2.在index.js中编写测试代码，调用MockJs，测试MockJs的数据产生功能
+<pre><code>
+// 使用 Mock
+var Mock = require('mockjs')
+var data = Mock.mock({
+    // 属性 list 的值是一个数组，其中含有 1 到 10 个元素
+    'list|1-10': [{
+        // 属性 id 是一个自增数，起始值为 1，每次增 1
+        'id|+1': 1
+    }]
+})
+// 输出结果
+document.write('由MockJs产生的随机数组：' + JSON.stringify(data, null, 4));
+</code></pre> 
+
+<strong>至此学习MockJs的开发环境已经准备完毕，之后就开始学习MockJs的具体功能</strong>  
